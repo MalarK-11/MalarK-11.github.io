@@ -4,232 +4,236 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Malar Kamalakannan Portfolio</title>
+<meta name="description" content="Malar Vizhi Kamalakannan: operations analyst in UK banking, building data projects in AML, risk and financial crime.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a risk analyst's portfolio, calm and exact
-   IDEA a transaction-monitoring control panel: readouts, ruled rows, one alarm colour
-   PICTURE her real finding drawn large: share of payments vs share of laundering by payment format
-   COLOUR steel panel ground, white panels, black ink, alarm red for laundering
-   TYPE Inter Tight 600 display + Inter text
-   LAYOUT laptop: intro 40% left, finding panel 60% right; phone: name, finding, links */
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2428);--ink:light-dark(#0b0d0f,#f2f4f6);--soft:light-dark(#4a535b,#a9b2ba);--rule:light-dark(#c3cad0,#323941);--red:#e8251a;--grey:light-dark(#8e98a1,#66707a)}
+/* VOICE personal portfolio for a risk analyst: confident, clean, a little bold
+   IDEA a transaction-monitoring console: readouts, ruled rows, one alarm red
+   PICTURE her real finding drawn large in the hero: share of payments vs share of laundering by format
+   COLOUR near-black ground at night / white by day, steel band for stats, alarm red accent
+   TYPE Inter Tight display + Inter text
+   LAYOUT pill nav; hero name and buttons left, finding panel right; cards below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--card:light-dark(#f2f4f6,#171a1f);--ink:light-dark(#0b0d0f,#f2f4f6);--soft:light-dark(#4f5861,#a3acb5);--rule:light-dark(#dde2e6,#2a3037);--steel:light-dark(#d5dbe0,#1c2126);--red:#e8251a;--grey:light-dark(#9aa3ab,#5d6670)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--ink);color:var(--bg)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sec{font-size:clamp(32px,4vw,48px);margin-bottom:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--rule)}
-.nav b{font-family:"Inter Tight",sans-serif;font-size:18px}
-.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-.nav nav a{text-decoration:none;color:var(--soft);font-weight:500;padding:8px 0}
-.nav nav a:hover{color:var(--ink)}
+.top{position:sticky;top:12px;z-index:5;display:flex;justify-content:center;padding-inline:16px}
+.pill{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--rule);border-radius:999px;padding:6px}
+.pill b{font-family:"Inter Tight",sans-serif;padding:0 14px 0 12px;font-size:17px}
+.pill a{text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:500;font-size:15px;color:var(--soft)}
+.pill a:hover{color:var(--ink);background:var(--bg)}
+@media(max-width:520px){.pill b{display:none}.pill a{padding:9px 10px}}
 </style>
-<header class="band nav">
-  <div class="wrap" style="display:contents">
-    <b>Malar Vizhi Kamalakannan</b>
-    <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  </div>
+<header class="top">
+  <nav class="pill" aria-label="Main">
+    <b>Malar</b>
+    <a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:stretch}
-.intro{display:flex;flex-direction:column;gap:18px;justify-content:center}
-.intro h1{font-size:clamp(36px,4.6vw,52px)}
-.role{font-size:20px;font-weight:500;margin:0}
-.intro p{margin:0;max-width:34em}
-.where{color:var(--soft)}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.finding{padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:16px}
-.finding h2{font-size:clamp(24px,2.6vw,32px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(36px,5vw,72px)}
+.hello{font-size:18px;color:var(--soft);margin:0 0 14px}
+.hero h1{font-size:clamp(44px,6.4vw,80px);line-height:1}
+.tagline{font-size:clamp(20px,2vw,24px);font-weight:500;margin:20px 0 0;max-width:24em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;background:var(--card)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.where{color:var(--soft);font-size:15px;margin:18px 0 0}
+.console{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:16px}
+.live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);font-weight:500}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 60%,transparent);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.console h2{font-size:clamp(24px,2.6vw,32px)}
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}
-.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.key s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;text-decoration:none}
 .rows{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 12px;align-items:center}
 .row span{font-weight:500;font-size:15px}
 .bars{display:grid;gap:3px}
 .bar{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar u{display:block;height:12px;border-radius:2px;text-decoration:none;flex:none}
+.bar u{display:block;height:11px;border-radius:3px;text-decoration:none;flex:none}
 .bar.p u{background:var(--grey)}
-.bar.l u{background:var(--red);height:16px}
+.bar.l u{background:var(--red);height:15px}
 .bar.l{font-weight:600}
 .src{font-size:13px;color:var(--soft);margin:0;border-top:1px solid var(--rule);padding-top:12px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band">
+<section class="band" id="home">
   <div class="wrap hero">
-    <div class="intro">
+    <div>
+      <p class="hello">Hi, I'm</p>
       <h1>Malar Vizhi Kamalakannan</h1>
-      <p class="role">Operations analyst in UK retail banking, building data skills for financial crime and risk.</p>
-      <p>I work in risk and operations at Lloyds Banking Group, handling credit card servicing and customer complaints against Financial Ombudsman Service standards every day. I hold an MSc in Banking and Finance and use Python to turn transaction data into findings a risk team can act on.</p>
-      <p class="where">Coventry, UK · open to relocation · <a href="mailto:malarkamal@yahoo.com">malarkamal@yahoo.com</a></p>
+      <p class="tagline">Operations analyst in UK banking, turning transaction data into financial crime and risk insight.</p>
+      <ul class="tags"><li>AML</li><li>Risk</li><li>Data analysis</li><li>Banking operations</li></ul>
       <div class="acts">
-        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn red" href="#contact">Get in touch</a>
+        <a class="btn" href="#work">My work</a>
         <a class="btn" href="https://github.com/MalarK-11">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/malar-k-307543191/">LinkedIn</a>
       </div>
+      <p class="where">Coventry, UK · open to relocation</p>
     </div>
-    <div class="panel finding">
+    <div class="console">
+      <div class="live"><i></i>From my AML transaction monitoring project</div>
       <h2>ACH is 11.5% of payments but 73.2% of laundering</h2>
-      <div class="key"><span><i style="background:var(--grey)"></i>Share of all payments</span><span><i style="background:var(--red)"></i>Share of laundering</span></div>
+      <div class="key"><span><s style="background:var(--grey)"></s>Share of all payments</span><span><s style="background:var(--red)"></s>Share of laundering</span></div>
       <div class="rows" id="rows"></div>
-      <p class="src">From my AML transaction monitoring project: IBM synthetic AML dataset (LI-Small), 6,924,049 transactions, 3,565 laundering.</p>
+      <p class="src">IBM synthetic AML dataset (LI-Small): 6,924,049 transactions, 3,565 laundering.</p>
     </div>
   </div>
 </section>
 
 <style>
-#projects h2.sec,#experience h2.sec,#skills h2.sec{font-size:clamp(30px,3.4vw,40px);margin-bottom:22px}
-.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:0;overflow:hidden}
-.feat .txt{padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;gap:14px}
-.feat h3{font-size:clamp(26px,2.8vw,34px)}
+.stats{background:var(--steel)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(36px,4.4vw,56px);line-height:1;letter-spacing:-.03em}
+.stat span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band stats" aria-label="At a glance">
+  <div class="wrap grid4">
+    <div class="stat"><b>6.9M</b><span>transactions analysed in Python</span></div>
+    <div class="stat"><b>2023</b><span>working in UK banking since</span></div>
+    <div class="stat"><b>8</b><span>laundering typologies mapped</span></div>
+    <div class="stat"><b>15</b><span>currencies normalised to one</span></div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--card);border:1px solid var(--rule);border-radius:20px;overflow:hidden}
+.feat .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;background:var(--bg);border:1px solid var(--rule)}
+.chips .hot{background:color-mix(in srgb,var(--red) 14%,transparent);border-color:transparent;color:light-dark(#a3160e,#ff8a80)}
+.feat h3{font-size:clamp(28px,3vw,38px)}
 .feat p{margin:0}
-.tag{align-self:flex-start;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#a3160e,#ff8a80);padding:4px 10px;border-radius:3px}
 .tools{color:var(--soft);font-size:15px}
-.facts{background:var(--ink);color:var(--bg);padding:clamp(20px,2.6vw,34px);display:grid;gap:18px;align-content:center}
+.facts{background:var(--ink);color:var(--bg);padding:clamp(22px,3vw,40px);display:grid;gap:20px;align-content:center}
 .fact b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--red)}
 .fact span{font-size:15px}
-.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.next .panel{padding:22px;display:flex;flex-direction:column;gap:10px}
-.next h3{font-size:22px}
-.next p{margin:0;font-size:15px}
-.plan{font-size:13px;font-weight:600;color:var(--soft)}
-@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr)}}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:22px}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.soon{align-self:flex-start;font-size:13px;font-weight:600;border:1px dashed var(--grey);border-radius:999px;padding:3px 12px;color:var(--soft)}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="projects" style="border-top:1px solid var(--rule)">
+<section class="band" id="work">
   <div class="wrap">
-    <h2 class="sec">Projects</h2>
-    <article class="panel feat">
+    <h2 class="sec">Selected work</h2>
+    <article class="feat">
       <div class="txt">
-        <span class="tag">In progress · exploratory analysis complete</span>
+        <div class="chips"><span class="hot">Financial crime</span><span>Python</span><span>2026</span><span>In progress</span></div>
         <h3>AML transaction monitoring</h3>
-        <p>Detecting money laundering in about 7 million bank transactions. I cleaned and profiled the data, converted 15 currencies to US dollars, and mapped laundering to eight typologies (fan-in, fan-out, cycle, scatter-gather, gather-scatter, stack, bipartite, random).</p>
-        <p>The analysis shows why rules alone are not enough: only about 29% of laundering fits a named typology. Next come account-level features, a typology-based rules engine, a machine learning model, and alert tuning to cut false positives within investigator capacity.</p>
+        <p>Detecting money laundering in about 7 million bank transactions. I cleaned and profiled the data, normalised 15 currencies to US dollars, and mapped laundering to eight typologies, from fan-in and fan-out to layering schemes.</p>
+        <p>The analysis shows why rules alone are not enough. Next: account-level features, a typology-based rules engine, a machine learning model, and alert tuning to cut false positives within investigator capacity.</p>
         <p class="tools">Python · pandas · matplotlib · Jupyter · Git</p>
-        <div class="acts">
-          <a class="btn main" href="https://github.com/MalarK-11/aml-transaction-monitoring">View on GitHub</a>
+        <div class="acts" style="margin-top:6px">
+          <a class="btn main" href="https://github.com/MalarK-11/aml-transaction-monitoring">View case study</a>
           <a class="btn" href="https://github.com/MalarK-11/aml-transaction-monitoring/blob/main/notebooks/01_eda.ipynb">Read the analysis</a>
         </div>
       </div>
       <div class="facts">
-        <div class="fact"><b>0.051%</b><span>of transactions are laundering, about 1 in 2,000, so I judge models on precision and recall, not accuracy</span></div>
+        <div class="fact"><b>0.051%</b><span>of transactions are laundering, about 1 in 2,000, so models are judged on precision and recall</span></div>
         <div class="fact"><b>6.4×</b><span>the average laundering rate for ACH payments</span></div>
-        <div class="fact"><b>$1k–$30k</b><span>the middle band where laundering amounts cluster, supporting structuring rules</span></div>
-        <div class="fact"><b>29%</b><span>of laundering belongs to a named typology; the rest needs a model</span></div>
+        <div class="fact"><b>$1k–$30k</b><span>the middle band where laundering amounts cluster</span></div>
+        <div class="fact"><b>29%</b><span>of laundering fits a named typology; the rest needs a model</span></div>
       </div>
     </article>
-    <div class="next">
-      <article class="panel"><span class="plan">Planned</span><h3>Complaints root-cause analytics</h3><p>Public Financial Ombudsman data: uphold rates by product and firm, and text classification of complaint causes.</p></article>
-      <article class="panel"><span class="plan">Planned</span><h3>Credit card default model</h3><p>A scorecard and gradient-boosted model, with a model validation report covering Gini, stability and calibration.</p></article>
-      <article class="panel"><span class="plan">Planned</span><h3>Market risk VaR and backtesting</h3><p>Historical, parametric and Monte Carlo VaR and Expected Shortfall, tested with Kupiec and Christoffersen tests.</p></article>
+    <div class="more">
+      <article class="card"><span class="soon">Coming soon</span><h3>Complaints root-cause analytics</h3><p>Public Financial Ombudsman data: uphold rates by product and firm, and classifying the causes of complaints.</p></article>
+      <article class="card"><span class="soon">Coming soon</span><h3>Credit card default model</h3><p>A scorecard and a gradient-boosted model, with a validation report on Gini, stability and calibration.</p></article>
+      <article class="card"><span class="soon">Coming soon</span><h3>Market risk VaR and backtesting</h3><p>Historical, parametric and Monte Carlo VaR and Expected Shortfall, tested with Kupiec and Christoffersen.</p></article>
     </div>
   </div>
 </section>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
-.item{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:22px}
-.item h3{font-size:22px}
-.item .meta{color:var(--soft);margin:4px 0 10px;font-size:15px}
-.item ul{margin:0;padding-left:1.1em}
-.item li{margin-bottom:6px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.about p.lead{font-size:clamp(19px,1.8vw,22px);margin:0 0 16px}
+.about p{margin:0 0 14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.tl li:last-child{border-bottom:1px solid var(--rule)}
+.tl b{font-family:"Inter Tight",sans-serif;font-size:19px}
+.tl em{font-style:normal;color:var(--soft);white-space:nowrap;font-size:15px}
+.tl span{color:var(--soft);font-size:15px;grid-column:1/-1}
+.skills{margin-top:28px}
+.skills h3{font-size:18px;margin:18px 0 10px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="experience" style="background:var(--panel);border-block:1px solid var(--rule)">
-  <div class="wrap two">
-    <div>
-      <h2 class="sec">Experience</h2>
-      <div class="item">
-        <h3>Operations Analyst</h3>
-        <p class="meta">Lloyds Banking Group · 2023 to present</p>
-        <ul>
-          <li>Risk and operations across credit card servicing and community banking</li>
-          <li>Handle customer complaints daily, assessing outcomes against Financial Ombudsman Service standards</li>
-        </ul>
-      </div>
-    </div>
-    <div>
-      <h2 class="sec">Education</h2>
-      <div class="item">
-        <h3>MSc Banking and Finance</h3>
-        <p class="meta">Queen Mary University of London</p>
-        <ul><li>Learned Python for my dissertation</li></ul>
-      </div>
-      <div class="item">
-        <h3>BA Business Economics</h3>
-        <p class="meta">University of Madras</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.skills .panel{padding:22px}
-.skills h3{font-size:20px;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:1px solid var(--rule);border-radius:3px;padding:5px 10px;font-size:15px}
-@media(max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="skills">
+<section class="band" id="about" style="border-top:1px solid var(--rule)">
   <div class="wrap">
-    <h2 class="sec">Skills</h2>
-    <div class="skills">
-      <div class="panel"><h3>Risk and banking</h3><div class="chips"><span>AML transaction monitoring</span><span>Laundering typologies</span><span>Complaint handling</span><span>FOS standards</span><span>Credit card operations</span><span>Risk and operations</span></div></div>
-      <div class="panel"><h3>Data and tools</h3><div class="chips"><span>Python</span><span>pandas</span><span>matplotlib</span><span>Jupyter notebooks</span><span>Git and GitHub</span><span>Data cleaning</span><span>Exploratory analysis</span></div></div>
+    <h2 class="sec">About me</h2>
+    <div class="about">
+      <div>
+        <p class="lead">I work in risk and operations at Lloyds Banking Group, across credit card servicing and community banking.</p>
+        <p>Every day I handle customer complaints and assess them against Financial Ombudsman Service standards, which has taught me how risk shows up in real customer outcomes.</p>
+        <p>I learned Python during my MSc in Banking and Finance at Queen Mary University of London, and I now use it to build projects in anti-money laundering and risk analytics.</p>
+        <div class="skills">
+          <h3>Risk and banking</h3>
+          <div class="chips"><span>AML transaction monitoring</span><span>Laundering typologies</span><span>Complaint handling</span><span>FOS standards</span><span>Credit card operations</span></div>
+          <h3>My stack</h3>
+          <div class="chips"><span>Python</span><span>pandas</span><span>matplotlib</span><span>Jupyter</span><span>Git and GitHub</span></div>
+        </div>
+      </div>
+      <ul class="tl">
+        <li><b>Operations Analyst</b><em>2023 to now</em><span>Lloyds Banking Group · risk and operations, credit card servicing, community banking</span></li>
+        <li><b>MSc Banking and Finance</b><em>Degree</em><span>Queen Mary University of London</span></li>
+        <li><b>BA Business Economics</b><em>Degree</em><span>University of Madras</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-.foot{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
-.foot h2{font-size:clamp(30px,3.4vw,40px)}
-.foot p{margin:8px 0 0}
-.foot .btn{border-color:var(--bg)}
-.foot .btn.main{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:760px){.foot{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(44px,6vw,80px);line-height:1}
+.contact p{max-width:34em;margin:18px 0 0;font-size:18px}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.main{background:var(--bg);color:var(--ink)}
+.mail{font-size:clamp(18px,2vw,22px);font-weight:600;margin-top:22px;display:inline-block;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:40px;margin-top:48px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-size:14px;opacity:.8}
 </style>
-<footer class="band foot" id="contact">
-  <div>
-    <h2>Contact</h2>
-    <p>Open to risk, compliance and financial crime analyst roles. Coventry, UK, and open to relocation.</p>
-    <p>Email: <a href="mailto:malarkamal@yahoo.com">malarkamal@yahoo.com</a></p>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <p>Open to risk, compliance and financial crime analyst roles in the UK.</p>
+    <a class="mail" href="mailto:malarkamal@yahoo.com">malarkamal@yahoo.com</a>
+    <div class="acts">
+      <a class="btn red" href="mailto:malarkamal@yahoo.com">Email me</a>
+      <a class="btn main" href="https://www.linkedin.com/in/malar-k-307543191/">LinkedIn</a>
+      <a class="btn" href="https://github.com/MalarK-11">GitHub</a>
+    </div>
+    <footer><span>© 2026 Malar Vizhi Kamalakannan</span><span>Coventry, UK</span></footer>
   </div>
-  <div class="acts">
-    <a class="btn main" href="mailto:malarkamal@yahoo.com">Email me</a>
-    <a class="btn" href="https://www.linkedin.com/in/malar-k-307543191/">LinkedIn</a>
-    <a class="btn" href="https://github.com/MalarK-11">GitHub</a>
-  </div>
-</footer>
+</section>
 
 <script>
 {
-  const data=[
-    ["ACH",11.5,73.2],["Cheque",36.2,12.9],["Credit card",25.7,7.3],["Cash",9.5,3.5],
-    ["Bitcoin",4.5,3.1],["Reinvestment",9.4,0],["Wire",3.3,0]
-  ];
-  const max=75;
-  const w=v=>`calc((100% - 4em) * ${v/max})`;
-  document.getElementById("rows").innerHTML=data.map(([n,p,l])=>`
-    <div class="row"><span>${n}</span><div class="bars">
-      <div class="bar p"><u style="width:${w(p)}"></u>${p.toFixed(1)}%</div>
-      <div class="bar l"><u style="width:${w(l)}"></u>${l.toFixed(1)}%</div>
-    </div></div>`).join("");
+  const data=[["ACH",11.5,73.2],["Cheque",36.2,12.9],["Credit card",25.7,7.3],["Cash",9.5,3.5],["Bitcoin",4.5,3.1],["Reinvestment",9.4,0],["Wire",3.3,0]];
+  const w=v=>`calc((100% - 4em) * ${v/75})`;
+  document.getElementById("rows").innerHTML=data.map(([n,p,l])=>`<div class="row"><span>${n}</span><div class="bars"><div class="bar p"><u style="width:${w(p)}"></u>${p.toFixed(1)}%</div><div class="bar l"><u style="width:${w(l)}"></u>${l.toFixed(1)}%</div></div></div>`).join("");
 }
 </script>
 </body>
